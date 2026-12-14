@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Ratings | Encore</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <a class="brand-link" href="index.html" aria-label="Encore home"><img src="img/newtypeicon.png" alt="Encore"></a>
+    <div class="search-box">
+        <div class="search-input-area">
+            <input id="searchInput" type="text" placeholder="Search for an artist, album, or track...">
+            <div class="search-toggle" role="group" aria-label="Search by">
+                <button id="artistToggle" class="active" type="button" aria-pressed="true">Artist</button>
+                <button id="albumToggle" type="button" aria-pressed="false">Album</button>
+            </div>
+        </div>
+        <button id="searchButton" type="button">Search</button>
+    </div>
+    <a class="ratings-nav-link" id="ratingsNav" href="my-ratings.html" aria-label="My Ratings" aria-current="page" hidden>
+        <span class="ratings-nav-star" aria-hidden="true">★</span>
+        <span>My Ratings</span>
+    </a>
+    <div class="profile-menu" id="profileMenu">
+        <a class="login-nav-button" id="authNav" href="login.html">
+            <img class="login-nav-logo" src="img/login-mark.png" alt="" aria-hidden="true">
+            <span>Login</span>
+        </a>
+        <div class="profile-dropdown" id="profileDropdown" aria-labelledby="authNav" hidden>
+            <p class="profile-dropdown-name" id="profileName"></p>
+            <button class="profile-dropdown-logout" id="logoutButton" type="button">Log out</button>
+        </div>
+    </div>
+</nav>
+
+<main class="ratings-page">
+    <h1 class="ratings-page-title">My Ratings</h1>
+    <p class="ratings-message" id="ratingsMessage" role="status" aria-live="polite">Loading your ratings...</p>
+    <div class="ratings-toolbar" id="ratingsToolbar" hidden>
+        <button class="rating-selection-button" id="selectRatingsButton" type="button" aria-pressed="false">Select albums</button>
+        <button class="remove-selected-button" id="removeSelectedButton" type="button" disabled hidden>Remove selected</button>
+    </div>
+    <section class="my-ratings-grid" id="myRatingsGrid" aria-label="Your album ratings"></section>
+</main>
+
+<script src="auth-client.js"></script>
+<script src="my-ratings.js"></script>
+</body>
+</html>

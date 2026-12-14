@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Last.fm Albums</title>
+    <title>Encore — Discover Albums</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,10 +14,10 @@
 </div>
 
 <nav class="navbar">
-    <span onclick="location.reload()"><img src="img/newtypeicon.png" alt="Site Logo"></span>
+    <a class="brand-link" href="index.html" aria-label="Encore home"><img src="img/newtypeicon.png" alt="Encore"></a>
         <div class="search-box">
         <div class="search-input-area">
-            <input id="searchInput" type="text" placeholder="Search for an artist...">
+                <input id="searchInput" type="text" placeholder="Search for an artist, album, or track...">
             <div class="search-toggle" role="group" aria-label="Search by">
                 <button id="artistToggle" class="active" type="button" aria-pressed="true">Artist</button>
                 <button id="albumToggle" type="button" aria-pressed="false">Album</button>
@@ -26,13 +26,27 @@
         <button id="searchButton">Search</button>
     
     </div>
+    <a class="ratings-nav-link" id="ratingsNav" href="my-ratings.html" aria-label="My Ratings" hidden>
+        <span class="ratings-nav-star" aria-hidden="true">★</span>
+        <span>My Ratings</span>
+    </a>
+    <div class="profile-menu" id="profileMenu">
+        <a class="login-nav-button" id="authNav" href="login.html">
+            <img class="login-nav-logo" src="img/login-mark.png" alt="" aria-hidden="true">
+            <span>Login</span>
+        </a>
+        <div class="profile-dropdown" id="profileDropdown" aria-labelledby="authNav" hidden>
+            <p class="profile-dropdown-name" id="profileName"></p>
+            <button class="profile-dropdown-logout" id="logoutButton" type="button">Log out</button>
+        </div>
+    </div>
 </nav>
 
 <main>
 
     <p id="status"></p>
     <section class="music-carousel" id="recentRatingsSection">
-        <h1>Recently Rated</h1>
+        <h1>Community Ratings</h1>
         <div class="carousel-track" id="recentRatingsTrack"></div>
     </section>
 
@@ -54,9 +68,10 @@
         </div>
     </div>
     <div class="footer-bottom">
-        <span>Powered by Last.fm</span>
+        <span>Albums and tracks by Discogs; artist details by MusicBrainz; track previews by iTunes when available.</span>
     </div>
 </footer>
 <script src="script.js"></script>
+<script src="auth-client.js"></script>
 </body>
 </html>
